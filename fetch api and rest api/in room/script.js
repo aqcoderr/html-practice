@@ -425,49 +425,112 @@
 
 
 
- const Loading = document.querySelector("#loading");
- const Error = document.querySelector("#error");
- const Posts = document.querySelector("#posts");
+//  const Loading = document.querySelector("#loading");
+//  const Error = document.querySelector("#error");
+//  const Posts = document.querySelector("#posts");
 
-async function getPost(id) {
-  try {
-    const params = new URLSearchParams({
-      _limit: 10
-    });
-    Loading.textContent = "Loading...";
-    const response = await fetch(`${BASE_URL}/posts?${params}`)
-    if (response.ok) {
-      console.log("Muvaffaqiyatli bajarildi!");
-    }else{
-      throw new Error("Xatolik yuz berdi!");
-    }
-    const data = await response.json();
-    console.log(data);
+// async function getPost(id) {
+//   try {
+//     const params = new URLSearchParams({
+//       _limit: 10
+//     });
+//     Loading.textContent = "Loading...";
+//     const response = await fetch(`${BASE_URL}/posts?${params}`)
+//     if (response.ok) {
+//       console.log("Muvaffaqiyatli bajarildi!");
+//     }else{
+//       throw new Error("Xatolik yuz berdi!");
+//     }
+//     const data = await response.json();
+//     console.log(data);
     
-    data.forEach((post) => {
-      const div = document.createElement("div");
-      const h1 = document.createElement("h1");
-      const p = document.createElement("p");
-      const button = document.createElement("button");
+//     data.forEach((post) => {
+//       const div = document.createElement("div");
+//       const h1 = document.createElement("h1");
+//       const p = document.createElement("p");
+//       const button = document.createElement("button");
 
-      h1.textContent = post.title;
-      p.textContent = post.body;
-      button.textContent = "Delete";
+//       h1.textContent = post.title;
+//       p.textContent = post.body;
+//       button.textContent = "Delete";
 
-      button.addEventListener("click", function() {
-        div.remove();
-        fetch(`${BASE_URL}/posts/${post.id}`, {
-        method: "DELETE"
-        });
+//       button.addEventListener("click", function() {
+//         div.remove();
+//         fetch(`${BASE_URL}/posts/${post.id}`, {
+//         method: "DELETE"
+//         });
+//       })
+//       div.append(h1, p, button);
+//       Posts.append(div);
+//     })
+//   } catch (error) {
+//     console.log("Xatolik!", error);
+//     Error.textContent = error.message
+//   }finally{
+//     Loading.textContent = ""
+//   }
+// }
+// getPost();
+
+
+
+// async function getPosts() {
+  // const getpostsres = await fetch(`${BASE_URL}/posts/`);
+  // const getpostsdata = await getpostsres.json();
+  // console.log(getpostsdata);
+// }
+// getPosts();
+
+// async function getPostById(id) {
+//   const resopnse = await fetch(`${BASE_URL}/posts/${id}`);
+//   const data = await resopnse.json();
+//   console.log(data);
+// }
+// getPostById(11);
+
+async function createPost() {
+  try {
+    const res = await fetch(`${BASE_URL}/posts/`, {
+      method: "POST", 
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        title: "My first post",
+        body: "Hello world",
+        userId: 1
       })
-      div.append(h1, p, button);
-      Posts.append(div);
     })
+    const data = await res.json();
+    console.log(data);
   } catch (error) {
     console.log("Xatolik!", error);
-    Error.textContent = error.message
-  }finally{
-    Loading.textContent = ""
+    
   }
 }
-getPost();
+createPost();
+
+async function updatepost(id) {
+  try {
+    const response = await fetch(`${BASE_URL}/posts/${id}`, {
+      method: "PATCH",
+      headers: {
+         "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+      title: "Updated title",
+      body: "Updated content",
+      })
+    })
+    if (!response.ok) {
+      throw new Error("xatolik!");
+    }
+    const dataup = await response.json();
+    console.log(dataup);
+  } catch (error) {
+    console.log("Xatolik!", error);
+  }
+}
+updatepost(1);
